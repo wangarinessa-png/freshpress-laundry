@@ -5,6 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FreshPress Laundry & Dry Cleaners — Nairobi</title>
   <style>
+    /* === ANIMATED CARTOON LAUNDRY SCENE === */
+.laundry-scene-wrapper {
+  width: 100%;
+  max-width: 720px;
+  margin: 24px auto 0;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  border-radius: 24px;
+  padding: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* 1. Washing Machine Drum Spin */
+@keyframes drumSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.washer-drum {
+  transform-origin: 140px 145px;
+  animation: drumSpin 2.5s linear infinite;
+}
+
+/* 2. Floating Soap Bubbles */
+@keyframes bubbleFloat {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  40% { opacity: 0.9; }
+  100% { transform: translateY(-55px) scale(1.2); opacity: 0; }
+}
+.bubble-1 { animation: bubbleFloat 3s ease-in infinite; }
+.bubble-2 { animation: bubbleFloat 3.6s ease-in 1s infinite; }
+.bubble-3 { animation: bubbleFloat 2.8s ease-in 1.8s infinite; }
+
+/* 3. Attendant Folding Motion */
+@keyframes armFold {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-14deg); }
+}
+.folding-arm {
+  transform-origin: 455px 115px;
+  animation: armFold 1.8s ease-in-out infinite;
+}
+
+/* 4. Fresh Shirt Pop-Up */
+@keyframes shirtBounce {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+.folded-stack {
+  animation: shirtBounce 2.2s ease-in-out infinite;
+}
     /* 1. Vibrant Gradient Hero Section */
 header, .hero {
   background: linear-gradient(135deg, #0284c7 0%, #0d9488 55%, #10b981 100%) !important;
@@ -369,6 +420,78 @@ button:hover, .btn-primary:hover {
 </head>
 <body>
   <header>
+    <!-- Live Animated Laundry Illustration -->
+<div class="laundry-scene-wrapper">
+  <svg viewBox="0 0 600 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+    <!-- Floor Line -->
+    <rect x="20" y="205" width="560" height="8" rx="4" fill="rgba(255,255,255,0.45)" />
+
+    <!-- LEFT SIDE: SPINNING WASHING MACHINE -->
+    <rect x="75" y="65" width="130" height="140" rx="16" fill="#ffffff" />
+    <rect x="75" y="65" width="130" height="28" rx="12" fill="#e0f2fe" />
+    <!-- Control Dials -->
+    <circle cx="100" cy="79" r="6" fill="#0284c7" />
+    <circle cx="120" cy="79" r="5" fill="#f97316" />
+    <rect x="155" y="74" width="32" height="10" rx="5" fill="#10b981" />
+
+    <!-- Washer Door Rim -->
+    <circle cx="140" cy="145" r="44" fill="#bae6fd" stroke="#0284c7" stroke-width="6" />
+    <!-- Spinning Water & Clothes Inside -->
+    <g class="washer-drum">
+      <circle cx="140" cy="145" r="36" fill="#38bdf8" />
+      <path d="M112 145 Q140 120 168 145 T112 145" fill="#ffffff" opacity="0.85" />
+      <circle cx="128" cy="135" r="9" fill="#f97316" />
+      <circle cx="152" cy="155" r="8" fill="#fef08a" />
+      <circle cx="148" cy="130" r="6" fill="#ffffff" />
+    </g>
+
+    <!-- Floating Soap Bubbles -->
+    <circle class="bubble-1" cx="115" cy="60" r="7" fill="#ffffff" opacity="0.8" />
+    <circle class="bubble-2" cx="155" cy="52" r="10" fill="#e0f2fe" opacity="0.8" />
+    <circle class="bubble-3" cx="185" cy="65" r="6" fill="#ffffff" opacity="0.8" />
+
+    <!-- CENTER: FRIENDLY ATTENDANT WASHING & SUPERVISING -->
+    <!-- Body -->
+    <rect x="245" y="105" width="54" height="75" rx="22" fill="#f97316" />
+    <!-- Apron -->
+    <rect x="253" y="120" width="38" height="60" rx="8" fill="#ffffff" />
+    <!-- Head -->
+    <circle cx="272" cy="75" r="24" fill="#8d5524" />
+    <!-- Hair -->
+    <path d="M248 72 C248 45, 296 45, 296 72 C290 58, 254 58, 248 72 Z" fill="#1e293b" />
+    <!-- Happy Eyes & Smile -->
+    <circle cx="264" cy="73" r="3" fill="#ffffff" />
+    <circle cx="280" cy="73" r="3" fill="#ffffff" />
+    <path d="M264 83 Q272 91 280 83" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" />
+    <!-- Legs -->
+    <rect x="256" y="178" width="12" height="27" rx="5" fill="#1e293b" />
+    <rect x="276" y="178" width="12" height="27" rx="5" fill="#1e293b" />
+
+    <!-- RIGHT SIDE: FOLDING STATION & ATTENDANT -->
+    <!-- Folding Table -->
+    <rect x="355" y="145" width="175" height="14" rx="7" fill="#ffffff" />
+    <rect x="372" y="159" width="12" height="46" rx="4" fill="#e0f2fe" />
+    <rect x="502" y="159" width="12" height="46" rx="4" fill="#e0f2fe" />
+
+    <!-- Attendant Folding Clothes -->
+    <circle cx="475" cy="78" r="22" fill="#6b3e26" />
+    <circle cx="485" cy="60" r="10" fill="#1e293b" /> <!-- Hair Bun -->
+    <circle cx="467" cy="76" r="2.8" fill="#ffffff" />
+    <path d="M463 85 Q470 91 477 85" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round" />
+    <rect x="452" y="103" width="46" height="44" rx="16" fill="#0d9488" />
+    <!-- Animated Folding Arm -->
+    <rect class="folding-arm" x="420" y="112" width="42" height="14" rx="7" fill="#6b3e26" />
+
+    <!-- Neatly Folded Clothes Stack (Bouncing gently) -->
+    <g class="folded-stack">
+      <rect x="375" y="131" width="52" height="14" rx="5" fill="#38bdf8" />
+      <rect x="378" y="117" width="46" height="14" rx="5" fill="#fbbf24" />
+      <rect x="382" y="103" width="38" height="14" rx="5" fill="#fb7185" />
+      <!-- Sparkle Star -->
+      <path d="M401 82 L404 90 L412 93 L404 96 L401 104 L398 96 L390 93 L398 90 Z" fill="#fef08a" />
+    </g>
+  </svg>
+</div>
     <div class="nav-wrap">
       <a href="#" class="brand">FreshPress Laundry</a>
       <nav>
@@ -502,7 +625,7 @@ button:hover, .btn-primary:hover {
   <script>
     const orders = {
       "FP-1024": {
-        customer: "Sample Client (Kilimani)",
+        customer: "Sample Client (Nairobi CBD)",
         status: "Out for Delivery",
         total: "KES 1,850",
         done: false
