@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshPress Laundry & Dry Cleaners — Nairobi</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    nav a {
+      margin-left: 1.25rem;
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+      line-height: 1.15;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero p {
+      color: #ccfbf1;
+      margin-bottom: 1.25rem;
+      font-size: 1.02rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .btn:hover {
+      filter: brightness(0.96);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .hero-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .hero-box h3 {
+      margin-bottom: 0.65rem;
+      font-size: 1.05rem;
+    }
+
+    .hero-box ul {
+      list-style: none;
+      font-size: 0.92rem;
+      color: #f0fdfa;
+    }
+
+    .hero-box li {
+      margin-bottom: 0.45rem;
+    }
+
+    section {
+      margin-bottom: 2.75rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .price-tag {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0.5rem 0;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+      margin-top: 0.75rem;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #ffffff;
+    }
+
+    .summary-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 1.1rem;
+      border-top: 1px solid #99f6e4;
+      padding-top: 0.5rem;
+      margin-top: 0.4rem;
+    }
+
+    .receipt {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 10px;
+      background: #ecfdf5;
+      border: 1px solid #86efac;
+      color: #14532d;
+      display: none;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge.done {
+      background: #dcfce7;
+      color: var(--success);
+    }
+
+    @media (max-width: 780px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">FreshPress Laundry</a>
+      <nav>
+        <a href="#services">Pricing</a>
+        <a href="#estimator">Estimator</a>
+        <a href="#book">Book Pickup</a>
+        <a href="#track">Track Order</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Crisp Laundry & Dry Cleaning Across Nairobi</h1>
+        <p>Doorstep pickup and drop-off in Kilimani, Westlands, Ruiru, Thika Road, and Lavington. Free delivery on orders above KES 1,500.</p>
+        <a href="#book" class="btn">Schedule Pickup</a>
+      </div>
+      <div class="hero-box">
+        <h3>Why Customers Choose FreshPress</h3>
+        <ul>
+          <li>• Wash & Fold from KES 150 / kg</li>
+          <li>• 6-Hour Express Same-Day option</li>
+          <li>• Instant tracking code on every booking</li>
+          <li>• Eco-friendly detergents & gentle pressing</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2 class="section-title">Services & Pricing (KES)</h2>
+      <p class="section-sub">Transparent rates with reliable turnaround times.</p>
+      <div class="grid-4">
+        <div class="card">
+          <h3>Wash & Fold</h3>
+          <div class="price-tag">KES 150 / kg</div>
+          <p class="muted">Everyday clothes washed, dried, and neatly folded within 24–48 hours.</p>
+        </div>
+        <div class="card">
+          <h3>Executive Dry Clean</h3>
+          <div class="price-tag">KES 600 / suit</div>
+          <p class="muted">Gentle solvent cleaning and steam pressing for suits, blazers, and dresses.</p>
+        </div>
+        <div class="card">
+          <h3>Duvet & Bedding</h3>
+          <div class="price-tag">KES 800 / item</div>
+          <p class="muted">Deep sanitization and fluff-drying for single, queen, and king duvets.</p>
+        </div>
+        <div class="card">
+          <h3>Sneaker Care</h3>
+          <div class="price-tag">KES 500 / pair</div>
+          <p class="muted">Hand-brushed uppers, sole whitening, and interior deodorizing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="estimator" class="grid-2">
+      <div class="card">
+        <h2 class="section-title">Instant Price Estimator</h2>
+        <p class="section-sub">Adjust quantities to estimate your total in KES.</p>
+
+        <label for="kgInput">Wash & Fold (kg @ KES 150)</label>
+        <input type="number" id="kgInput" min="0" value="4" oninput="calculateEstimate()" />
+
+        <label for="suitInput">Suits / Dry Clean (items @ KES 600)</label>
+        <input type="number" id="suitInput" min="0" value="1" oninput="calculateEstimate()" />
+
+        <label for="duvetInput">Duvets (items @ KES 800)</label>
+        <input type="number" id="duvetInput" min="0" value="0" oninput="calculateEstimate()" />
+
+        <label for="shoeInput">Sneakers (pairs @ KES 500)</label>
+        <input type="number" id="shoeInput" min="0" value="0" oninput="calculateEstimate()" />
+
+        <label for="expressSelect">Turnaround Speed</label>
+        <select id="expressSelect" onchange="calculateEstimate()">
+          <option value="1">Standard (24–48 hrs) — No extra fee</option>
+          <option value="1.3">Express Same-Day (6 hrs) — +30%</option>
+        </select>
+      </div>
+
+      <div class="card" id="book">
+        <h2 class="section-title">Book Doorstep Pickup</h2>
+        <p class="section-sub">Fill in your details to generate an order tracking code.</p>
+
+        <div class="summary-box">
+          <div class="summary-row"><span>Subtotal:</span><strong id="subtotalText">KES 1,200</strong></div>
+          <div class="summary-row"><span>Express Surcharge:</span><strong id="expressText">KES 0</strong></div>
+          <div class="summary-row"><span>Delivery Fee (Free over KES 1,500):</span><strong id="deliveryText">KES 200</strong></div>
+          <div class="summary-total"><span>Estimated Total:</span><span id="totalText">KES 1,400</span></div>
+        </div>
+
+        <form onsubmit="createBooking(event)">
+          <label for="customerName">Your Name</label>
+          <input type="text" id="customerName" placeholder="e.g. Wanjiku Kamau" required />
+
+          <label for="customerPhone">Phone Number</label>
+          <input type="tel" id="customerPhone" placeholder="e.g. 0712 345 678" required />
+
+          <label for="areaSelect">Neighborhood / Estate</label>
+          <select id="areaSelect">
+            <option>Kilimani</option>
+            <option>Westlands</option>
+            <option>Ruiru</option>
+            <option>Thika Road</option>
+            <option>Lavington</option>
+            <option>CBD / Ngara</option>
+          </select>
+
+          <button type="submit" class="btn btn-primary" style="margin-top: 1rem; width: 100%;">
+            Confirm Pickup & Get Tracking Code
+          </button>
+        </form>
+
+        <div class="receipt" id="bookingReceipt"></div>
+      </div>
+    </section>
+
+    <section id="track" class="card">
+      <h2 class="section-title">Live Order Tracker</h2>
+      <p class="section-sub">Try sample code <strong>FP-1024</strong> or enter a code from a booking you just made.</p>
+
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; max-width: 480px;">
+        <input type="text" id="trackCodeInput" placeholder="e.g. FP-1024" style="flex: 1; min-width: 180px; margin-top: 0;" />
+        <button type="button" class="btn btn-primary" onclick="trackOrder()">Track</button>
+      </div>
+
+      <div id="trackResult" style="margin-top: 1rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const orders = {
+      "FP-1024": {
+        customer: "Sample Client (Kilimani)",
+        status: "Out for Delivery",
+        total: "KES 1,850",
+        done: false
+      }
+    };
+
+    let latestEstimate = { total: 1400 };
+
+    function formatKES(amount) {
+      return "KES " + Math.round(amount).toLocaleString("en-KE");
+    }
+
+    function calculateEstimate() {
+      const kg = Math.max(0, Number(document.getElementById("kgInput").value) || 0);
+      const suits = Math.max(0, Number(document.getElementById("suitInput").value) || 0);
+      const duvets = Math.max(0, Number(document.getElementById("duvetInput").value) || 0);
+      const shoes = Math.max(0, Number(document.getElementById("shoeInput").value) || 0);
+      const multiplier = Number(document.getElementById("expressSelect").value) || 1;
+
+      const subtotal = kg * 150 + suits * 600 + duvets * 800 + shoes * 500;
+      const expressFee = subtotal * (multiplier - 1);
+      const afterExpress = subtotal + expressFee;
+      const deliveryFee = afterExpress === 0 || afterExpress >= 1500 ? 0 : 200;
+      const total = afterExpress + deliveryFee;
+
+      latestEstimate = { total };
+
+      document.getElementById("subtotalText").textContent = formatKES(subtotal);
+      document.getElementById("expressText").textContent = formatKES(expressFee);
+      document.getElementById("deliveryText").textContent = deliveryFee === 0 ? "FREE" : formatKES(deliveryFee);
+      document.getElementById("totalText").textContent = formatKES(total);
+    }
+
+    function createBooking(event) {
+      event.preventDefault();
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const area = document.getElementById("areaSelect").value;
+      const code = "FP-" + Math.floor(1000 + Math.random() * 9000);
+
+      orders[code] = {
+        customer: `${name} (${area})`,
+        status: "Rider Assigned for Pickup",
+        total: formatKES(latestEstimate.total),
+        done: false
+      };
+
+      const receipt = document.getElementById("bookingReceipt");
+      receipt.style.display = "block";
+      receipt.innerHTML = `
+        <strong>Booking Confirmed!</strong><br />
+        Tracking Code: <strong>${code}</strong> (${name}, ${phone}, ${area})<br />
+        Estimated Total: <strong>${formatKES(latestEstimate.total)}</strong>
+      `;
+
+      document.getElementById("trackCodeInput").value = code;
+      trackOrder();
+    }
+
+    function trackOrder() {
+      const code = document.getElementById("trackCodeInput").value.trim().toUpperCase();
+      const resultBox = document.getElementById("trackResult");
+      const order = orders[code];
+
+      if (!order) {
+        resultBox.innerHTML = `<p class="muted">No order found for <strong>${code || "that code"}</strong>. Try <strong>FP-1024</strong> or book a pickup above.</p>`;
+        return;
+      }
+
+      resultBox.innerHTML = `
+        <div class="card" style="background: #f8fafc;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+            <strong>Order ${code} — ${order.customer}</strong>
+            <span class="badge ${order.done ? "done" : ""}">${order.status}</span>
+          </div>
+          <p class="muted" style="margin-top: 0.4rem;">Estimated Total: <strong>${order.total}</strong></p>
+        </div>
+      `;
+    }
+
+    calculateEstimate();
+    document.getElementById("trackCodeInput").value = "FP-1024";
+    trackOrder();
+  </script>
+</body>
+</html>
